@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divina Moda</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23050a1a'/%3E%3Cpath d='M16 42c8-18 24-18 32 0' fill='none' stroke='%23ffd700' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M21 31h22' stroke='%23ffd700' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<canvas id="canvas"></canvas>
+
+<header>
+  <div class="hdr">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">
+        <div class="logo-ring"></div>
+        <svg class="logo-cross-svg" viewBox="0 0 28 28" fill="none">
+          <defs>
+            <linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffd700"/><stop offset="100%" stop-color="#ffb347"/></linearGradient>
+          </defs>
+          <path d="M5 18c4-10 14-10 18 0" stroke="url(#cg)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M8 12h12" stroke="url(#cg)" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div><div class="logo-name">DIVINA</div><span class="logo-tag">moda</span></div>
+    </a>
+    <div class="hdr-right">
+      <a href="#" class="btn-wpp" id="btnWppTopo"><span>Fale Conosco</span></a>
+      <a class="btn-adm" href="admin.html">ADM</a>
+    </div>
+  </div>
+  <div class="tabs-wrap"><div class="tabs-inner" id="tabs"></div></div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Calcados, moda e atacado selecionado</div>
+    <h1><span class="d">DIVINA</span>&nbsp;<span class="s">MODA</span></h1>
+    <div class="hero-line"><div class="hero-line-bar"></div><div class="hero-line-dot"></div><div class="hero-line-bar"></div></div>
+    <p class="hero-sub">Tenis por marca, cor/modelo e tamanho</p>
+    <div class="hero-badges">
+      <span class="hero-badge">Fotos reais do catalogo</span>
+      <span class="hero-badge">Escolha tamanho</span>
+      <span class="hero-badge">Escolha cor/modelo</span>
+      <span class="hero-badge">Atendimento WhatsApp</span>
+    </div>
+  </div>
+</section>
+
+<div class="search-zone">
+  <div class="search-box">
+    <div class="search-icon-wrap">Buscar</div>
+    <input type="text" id="sIn" placeholder="Busque por nome, marca, categoria ou tamanho..." oninput="onSearch()">
+    <button class="search-clear" id="sClear" onclick="clearSearch()">x</button>
+    <button class="search-btn" onclick="onSearch()">Buscar</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="cat-head"><div class="cat-title" id="catTit">Todos os Produtos</div><div class="cat-count" id="catCnt"></div></div>
+  <div class="brand-panel" id="brandPanel"></div>
+  <div class="cat-divider"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">DIVINA <span>MODA</span></div>
+      <p>Produtos selecionados com fotos reais do catalogo, marcas organizadas e escolha de cor/modelo e tamanho.</p>
+    </div>
+    <div class="footer-info">
+      <div>
+        <strong>Atendimento</strong>
+        <span>Finalize seu pedido pelo WhatsApp.</span>
+      </div>
+      <div>
+        <strong>Tenis</strong>
+        <span>Clique em Tenis e escolha a marca desejada.</span>
+      </div>
+      <div>
+        <strong>Pedido</strong>
+        <span>Confirme disponibilidade de cor/modelo e tamanho antes de fechar.</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Divina Moda</span><span>Precos sujeitos a alteracao. Confirme disponibilidade antes de fechar o pedido.</span>
+  </div>
+</footer>
+
+<div class="overlay" id="modalOv">
+  <div class="modal">
+    <div class="modal-top"><h3 id="mNome"></h3><button class="xbtn" onclick="fecharModal()">x</button></div>
+    <div class="modal-content">
+      <img id="mImg" class="modal-img" style="display:none">
+      <div class="modal-cat" id="mCat"></div>
+      <div id="mEBadge" style="margin-bottom:12px"></div>
+      <div class="modal-desc" id="mDesc"></div>
+      <div class="modal-options" id="mOptions"></div>
+      <div class="modal-pbox"><div class="modal-price"><span>R$</span> <span id="mPreco">--</span></div><div class="modal-parc" id="mParc"></div></div>
+      <button class="btn-cart-modal" id="mCartBtn" onclick="addAoCarrinhoModal()">Adicionar ao Carrinho</button>
+      <a href="#" class="btn-zap-modal" id="mZap">Pedir via WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<button class="cart-fab" id="cartFab" onclick="toggleCarrinho()" title="Ver carrinho">Carrinho<span class="cart-fab-badge" id="cartBadge">0</span></button>
+<div class="cart-drawer-backdrop" id="cartBackdrop" onclick="fecharCarrinho()"></div>
+<div class="cart-drawer" id="cartDrawer"><div class="cart-head"><div><div class="cart-head-title">Carrinho</div><div class="cart-head-sub" id="cartSubtitle">Nenhum item ainda</div></div><button class="xbtn" onclick="fecharCarrinho()">x</button></div><div class="cart-items" id="cartItems"><div class="cart-empty" id="cartEmpty"><div class="cart-empty-ico">+</div><div class="cart-empty-txt">Carrinho vazio</div><div style="font-size:0.75rem;color:var(--muted);text-align:center">Adicione produtos clicando em Carrinho nos cards</div></div></div><div class="cart-foot" id="cartFoot" style="display:none"><div class="cart-total-row"><span class="cart-total-label">Total estimado</span><span id="cartTotalDisplay"></span></div><a href="#" class="btn-cart-wpp" id="cartWppBtn" target="_blank">Pedir tudo via WhatsApp</a><button class="btn-cart-clear" onclick="limparCarrinho()">Limpar carrinho</button></div></div>
+
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/client.js"></script>
+</body>
+</html>

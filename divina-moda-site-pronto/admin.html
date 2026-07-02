@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADM - Divina Moda</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<canvas id="canvas"></canvas>
+
+<header>
+  <div class="hdr">
+    <a href="index.html" class="logo">
+      <div class="logo-mark"><div class="logo-ring"></div><svg class="logo-cross-svg" viewBox="0 0 28 28" fill="none"><defs><linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffd700"/><stop offset="100%" stop-color="#ffb347"/></linearGradient></defs><path d="M5 18c4-10 14-10 18 0" stroke="url(#cg)" stroke-width="4" stroke-linecap="round"/><path d="M8 12h12" stroke="url(#cg)" stroke-width="4" stroke-linecap="round"/></svg></div>
+      <div><div class="logo-name">DIVINA</div><span class="logo-tag">admin</span></div>
+    </a>
+    <div class="hdr-right"><a class="btn-wpp" href="index.html"><span>Ver Site</span></a></div>
+  </div>
+</header>
+
+<div class="adm-login-overlay" id="loginOv">
+  <div class="login-box">
+    <div class="login-logo">DIVINA MODA</div>
+    <p class="login-sub">Painel Administrativo - Entre com suas credenciais</p>
+    <div class="fg"><label>Usuario</label><input type="text" class="fi" id="lu" placeholder="divinostore"></div>
+    <div class="fg"><label>Senha</label><input type="password" class="fi" id="lp" placeholder="********" onkeydown="if(event.key==='Enter')login()"></div>
+    <button class="fp" onclick="login()">Entrar no Painel</button>
+    <div class="login-err" id="lerr">Usuario ou senha incorretos</div>
+  </div>
+</div>
+
+<div class="adm-panel" id="admPnl">
+  <div class="adm-bar">
+    <div class="adm-bar-title">Painel - Divina Moda</div>
+    <div class="adm-bar-actions">
+      <button class="btn-gold" onclick="abrirAdd()">+ Novo Produto</button>
+      <a class="btn-ghost" href="index.html">Ver Site</a>
+      <button class="btn-ghost" onclick="sairAdm()">Sair</button>
+    </div>
+  </div>
+  <div class="adm-body">
+    <div class="adm-block">
+      <h3>Numero do WhatsApp</h3>
+      <p style="font-size:.78rem;color:var(--muted);margin-bottom:12px">Somente numeros com codigo do pais e DDD. Ex: 5512992193274</p>
+      <div class="wpp-row"><input class="fi" type="text" id="wppIn" placeholder="5512992193274"><button class="btn-save-wpp" onclick="salvarWpp()">Salvar</button></div>
+    </div>
+    <div class="adm-block">
+      <h3>Gerenciar Abas / Categorias</h3>
+      <div class="cats-wrap" id="catsWrap"></div>
+      <div class="cat-add-row">
+        <input class="fi" type="text" id="ncIn" placeholder="Nova categoria... Ex: Tenis" onkeydown="if(event.key==='Enter')addCat()">
+        <button class="btn-addcat" onclick="addCat()">+ Adicionar</button>
+      </div>
+    </div>
+    <div class="adm-block">
+      <h3>Importar Produtos por Planilha</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+        <label class="btn-gold" style="cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 18px;">
+          Selecionar arquivo CSV
+          <input type="file" accept=".csv" id="csvFileIn" style="display:none" onchange="importarCSV(this)">
+        </label>
+        <span style="font-size:0.74rem;color:var(--muted)" id="csvStatus"></span>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Produtos Cadastrados</div>
+    </div>
+    <div class="adm-tabs" id="admTabs"></div>
+    <div class="adm-grid" id="admGrid"></div>
+  </div>
+</div>
+
+<div class="add-overlay" id="addOv">
+  <div class="add-modal">
+    <div class="add-modal-top"><h3>+ Novo Produto</h3><button class="xbtn" onclick="fecharAdd()">x</button></div>
+    <div class="add-modal-body">
+      <div class="import-box">
+        <div class="import-title">Importar produto por link</div>
+        <div class="import-row">
+          <input type="url" class="fi" id="linkIn" placeholder="https://shopee.com.br/produto...">
+          <button class="btn-import" id="btnImport" onclick="importarLink()">Importar</button>
+        </div>
+        <div class="import-status" id="importStatus"></div>
+      </div>
+      <div class="import-divider">ou preencha manualmente</div>
+      <div class="fg"><label>Nome *</label><input type="text" class="fi" id="nNome" placeholder="Ex: Nike Zoom"></div>
+      <div class="frow">
+        <div class="fg"><label>Categoria *</label><select class="fs" id="nCat"></select></div>
+        <div class="fg"><label>Disponibilidade</label><select class="fs" id="nEnt"><option value="espera">Consultar disponibilidade</option></select></div>
+      </div>
+      <div class="fg"><label>Prazo / Observacao</label><input type="text" class="fi" id="nPrazo" placeholder="Ex: confirmar pelo WhatsApp"></div>
+      <div class="fg"><label>Preco (R$)</label><input type="text" class="fi" id="nPreco" placeholder="49,90"></div>
+      <div class="fg"><label>Descricao</label><textarea class="ft" id="nDesc" placeholder="Descreva o produto..."></textarea></div>
+      <div class="fg">
+        <label>Foto do Produto</label>
+        <label class="adm-foto-lbl">Escolher Foto<input type="file" accept="image/*" id="nFoto" onchange="prevFoto(this)"></label>
+        <img id="fPrev" class="prev-img">
+      </div>
+      <button class="fp" onclick="addProd()">Cadastrar Produto</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
